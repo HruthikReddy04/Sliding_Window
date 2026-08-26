@@ -1,0 +1,23 @@
+//Roadblock: How i can use this flip property
+        //problem is longest contigous subrray with constraint of k flips
+        //how to redo left
+        //what we are doing at right
+        //how to find max 
+        //when we hit constraint
+        //if we count every zero inside the window 
+        //our goal is to. move the right no matter what but when we have zero's more than k we try to omit until condition is valid 
+        int zeros = 0 ;
+        int maxi = 0;
+        for(int l= 0, e= 0; e<nums.size();e++)
+        {
+             if(nums[e] == 0)zeros++;
+
+             while(zeros>k)
+             {
+                if(nums[l++] == 0)zeros--;
+             }
+
+             //calucalte the max window size
+             maxi = max(maxi,e-l+1);
+        }
+        return maxi;
